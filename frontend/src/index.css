@@ -1,0 +1,111 @@
+/* ============================================
+   VARIABLES CSS - PALETA DE COLORES UNIFICADA
+   ============================================ */
+:root {
+  --primary-color: #2e7d32;      /* Verde natural principal */
+  --secondary-color: #66bb6a;    /* Verde claro */
+  --accent-color: #1b5e20;       /* Verde oscuro para acentos */
+  --background-light: #f5f5f5;   /* Fondo claro */
+  --background-white: #ffffff;   /* Fondo blanco */
+  --text-dark: #424242;          /* Texto oscuro */
+  --text-light: #757575;         /* Texto secundario */
+  --border-color: #e0e0e0;       /* Bordes suaves */
+  --shadow-light: 0 2px 8px rgba(46, 125, 50, 0.1);
+  --shadow-medium: 0 4px 16px rgba(46, 125, 50, 0.15);
+  --transition: all 0.3s ease;
+}
+
+/* ============================================
+   ESTILOS BASE
+   ============================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+.app-container {
+  min-height: 100vh;
+  background-color: var(--background-light);
+}
+
+.mobile-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--background-white);
+  box-shadow: var(--shadow-light);
+}
+
+/* ============================================
+   COMPONENTES REUTILIZABLES
+   ============================================ */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--background-white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-color);
+  color: var(--background-white);
+}
+
+.card {
+  background-color: var(--background-white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-4px);
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+.text-center { text-align: center; }
+.text-primary { color: var(--primary-color); }
+.text-secondary { color: var(--text-light); }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.mb-32 { margin-bottom: 32px; }
+.p-16 { padding: 16px; }
+.p-24 { padding: 24px; }
