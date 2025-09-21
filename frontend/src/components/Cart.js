@@ -12,7 +12,7 @@ import {
   Box,
   Divider
 } from '@mui/material';
-import { Delete, Add, Remove, WhatsApp } from '@mui/icons-material';
+import { Delete, Add, Remove, WhatsApp, Close } from '@mui/icons-material';
 import { useCart } from '../context/CartContext';
 
 const Cart = ({ open, onClose }) => {
@@ -50,7 +50,8 @@ const Cart = ({ open, onClose }) => {
       onClose={onClose}
       sx={{
         '& .MuiDrawer-paper': {
-          width: { xs: '100vw', sm: 400 },
+          width: { xs: '90vw', sm: 400 },
+          maxWidth: '400px',
           padding: 3,
           backgroundColor: 'var(--background-white)',
           color: 'var(--text-dark)',
@@ -58,9 +59,23 @@ const Cart = ({ open, onClose }) => {
         }
       }}
     >
-      <Typography variant="h5" gutterBottom sx={{ color: 'var(--text-dark)', fontWeight: 500, mb: 3 }}>
-        Carrito de Compras
-      </Typography>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+        <Typography variant="h5" sx={{ color: 'var(--text-dark)', fontWeight: 500 }}>
+          Carrito de Compras
+        </Typography>
+        <IconButton
+          onClick={onClose}
+          sx={{
+            color: 'var(--text-light)',
+            '&:hover': {
+              color: 'var(--text-dark)',
+              backgroundColor: 'var(--background-light)'
+            }
+          }}
+        >
+          <Close />
+        </IconButton>
+      </Box>
       
       {cartItems.length === 0 ? (
         <Box sx={{ textAlign: 'center', mt: 6 }}>

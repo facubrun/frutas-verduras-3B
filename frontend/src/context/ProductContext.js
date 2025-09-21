@@ -143,6 +143,14 @@ export const ProductProvider = ({ children }) => {
     );
   };
 
+  const getFeaturedProducts = () => {
+    return products.filter(product => product.isFeatured);
+  };
+
+  const getOnSaleProducts = () => {
+    return products.filter(product => product.isOnSale);
+  };
+
   const value = {
     products,
     // Admin functions
@@ -154,7 +162,9 @@ export const ProductProvider = ({ children }) => {
     // Public functions
     getCategories,
     getProductsByCategory,
-    searchProducts
+    searchProducts,
+    getFeaturedProducts,
+    getOnSaleProducts
   };
 
   return (

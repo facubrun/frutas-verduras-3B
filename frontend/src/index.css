@@ -1,18 +1,205 @@
 /* ============================================
    VARIABLES CSS - PALETA DE COLORES UNIFICADA
    ============================================ */
+/* Variables CSS globales */
 :root {
-  --primary-color: #2e7d32;      /* Verde natural principal */
-  --secondary-color: #66bb6a;    /* Verde claro */
-  --accent-color: #1b5e20;       /* Verde oscuro para acentos */
-  --background-light: #f5f5f5;   /* Fondo claro */
-  --background-white: #ffffff;   /* Fondo blanco */
-  --text-dark: #424242;          /* Texto oscuro */
-  --text-light: #757575;         /* Texto secundario */
-  --border-color: #e0e0e0;       /* Bordes suaves */
-  --shadow-light: 0 2px 8px rgba(46, 125, 50, 0.1);
-  --shadow-medium: 0 4px 16px rgba(46, 125, 50, 0.15);
-  --transition: all 0.3s ease;
+  /* Colores */
+  --primary-color: #4CAF50;
+  --secondary-color: #8BC34A;
+  --accent-color: #66BB6A;
+  --text-dark: #2E2E2E;
+  --text-light: #757575;
+  --background-white: #FFFFFF;
+  --background-light: #F8F9FA;
+  --border-color: #E0E0E0;
+  
+  /* Sombras */
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --shadow-dark: 0 8px 24px rgba(0, 0, 0, 0.2);
+  
+  /* Transiciones */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Navbar fixed spacing helper */
+.navbar-spacer {
+  height: 64px; /* Altura estándar del navbar en desktop */
+}
+
+@media (max-width: 600px) {
+  .navbar-spacer {
+    height: 56px; /* Altura del navbar en móvil */
+  }
+}
+
+/* Utilidades responsive */
+.mobile-only {
+  display: block;
+}
+
+.desktop-only {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .mobile-only {
+    display: none;
+  }
+  
+  .desktop-only {
+    display: block;
+  }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Animaciones mejoradas */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out;
+}
+
+/* Mejoras de accesibilidad */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus styles mejorados */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Estilos para el carrusel */
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-slide {
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Hover effects globales */
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Ajustes para Material-UI */
+.MuiContainer-root {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+@media (min-width: 600px) {
+  .MuiContainer-root {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+/* Estilos para elementos de carga */
+.loading-skeleton {
+  background: linear-gradient(90deg, var(--background-light) 25%, var(--border-color) 50%, var(--background-light) 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 /* ============================================
@@ -99,7 +286,7 @@ body {
 }
 
 /* ============================================
-   UTILIDADES
+   UTILIDADES Y MEJORAS RESPONSIVE
    ============================================ */
 .text-center { text-align: center; }
 .text-primary { color: var(--primary-color); }
@@ -109,3 +296,59 @@ body {
 .mb-32 { margin-bottom: 32px; }
 .p-16 { padding: 16px; }
 .p-24 { padding: 24px; }
+
+/* Mejoras para pantallas pequeñas */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
+  .card {
+    margin-bottom: 16px;
+  }
+  
+  /* Espaciado más compacto en móviles */
+  .container-mobile {
+    padding: 12px;
+  }
+}
+
+/* Animaciones suaves para interacciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out;
+}
+
+.pulse-hover:hover {
+  animation: pulse 0.3s ease-in-out;
+}
+
+/* Mejoras de accesibilidad */
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}

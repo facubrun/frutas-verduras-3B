@@ -67,7 +67,7 @@ export const CartProvider = ({ children }) => {
   };
 
   const getTotalItems = () => {
-    return cartItems.reduce((total, item) => total + item.quantity, 0);
+    return cartItems.length; // Retorna el número de productos únicos, no la suma de cantidades
   };
 
   const value = {

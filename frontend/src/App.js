@@ -115,7 +115,7 @@ function AppRoutes({ cartOpen, handleCartToggle, setCartOpen }) {
         <Route path="/products" element={<Catalog />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/admin" element={<AdminProtectedRoute />} />
-        <Route path="/admin/help" element={<AdminHelp />} />
+        <Route path="/admin-help" element={<AdminHelp />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
       <ToastContainer

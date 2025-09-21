@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AppBar,
   Toolbar,
@@ -6,9 +6,11 @@ import {
   Button,
   IconButton,
   Badge,
-  Box
+  Box,
+  Menu,
+  MenuItem
 } from '@mui/material';
-import { ShoppingCart, LocalGroceryStore } from '@mui/icons-material';
+import { ShoppingCart, LocalGroceryStore, Menu as MenuIcon } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
@@ -16,12 +18,26 @@ const Navbar = ({ onCartClick }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { getTotalItems } = useCart();
+  const [mobileMenuAnchor, setMobileMenuAnchor] = useState(null);
 
   const menuItems = [
     { label: 'Inicio', path: '/' },
   { label: 'Productos', path: '/products' },
     { label: 'Contacto', path: '/contact' }
   ];
+
+  const handleMobileMenuOpen = (event) => {
+    setMobileMenuAnchor(event.currentTarget);
+  };
+
+  const handleMobileMenuClose = () => {
+    setMobileMenuAnchor(null);
+  };
+
+  const handleMobileMenuItemClick = (path) => {
+    navigate(path);
+    handleMobileMenuClose();
+  };
 
   return (
     <AppBar position="fixed" sx={{ 
@@ -74,6 +90,54 @@ const Navbar = ({ onCartClick }) => {
             </Button>
           ))}
         </Box>
+
+        {/* Menú hamburguesa para móviles */}
+        <Box sx={{ display: { xs: 'flex', md: 'none' } }}>
+          <IconButton
+            onClick={handleMobileMenuOpen}
+            sx={{
+              color: 'var(--primary-color)',
+              '&:hover': {
+                backgroundColor: 'rgba(46, 125, 50, 0.1)'
+              }
+            }}
+          >
+            <MenuIcon />
+          </IconButton>
+        </Box>
+
+        <Menu
+          anchorEl={mobileMenuAnchor}
+          open={Boolean(mobileMenuAnchor)}
+          onClose={handleMobileMenuClose}
+          sx={{
+            display: { xs: 'block', md: 'none' },
+            '& .MuiPaper-root': {
+              backgroundColor: 'var(--background-white)',
+              border: '1px solid var(--border-color)',
+              borderRadius: 2,
+              minWidth: 200
+            }
+          }}
+        >
+          {menuItems.map((item) => (
+            <MenuItem
+              key={item.path}
+              onClick={() => handleMobileMenuItemClick(item.path)}
+              sx={{
+                color: location.pathname === item.path ? 'var(--primary-color)' : 'var(--text-dark)',
+                backgroundColor: location.pathname === item.path ? 'rgba(46, 125, 50, 0.1)' : 'transparent',
+                fontWeight: location.pathname === item.path ? 600 : 400,
+                '&:hover': {
+                  backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                  color: 'var(--primary-color)'
+                }
+              }}
+            >
+              {item.label}
+            </MenuItem>
+          ))}
+        </Menu>
 
         <IconButton
           onClick={onCartClick}

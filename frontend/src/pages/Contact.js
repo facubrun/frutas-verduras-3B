@@ -33,7 +33,8 @@ const Contact = () => {
   return (
     <Box sx={{ 
       backgroundColor: 'var(--background-light)',
-      minHeight: '100vh'
+      minHeight: '100vh',
+      pt: { xs: 10, sm: 12 }
     }}>
       {/* Hero Section para Contacto */}
       {/* Hero Section eliminada por estar vacía */}

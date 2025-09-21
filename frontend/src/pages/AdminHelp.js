@@ -3,7 +3,7 @@ import React from 'react';
 import { Container, Typography, Box, Card, CardContent, Grid } from '@mui/material';
 
 const AdminHelp = () => (
-  <Container maxWidth="sm" sx={{ py: 4, backgroundColor: 'var(--background-light)', minHeight: '100vh', color: 'var(--text-dark)' }}>
+  <Container maxWidth="sm" sx={{ py: 4, pt: { xs: 10, sm: 12 }, backgroundColor: 'var(--background-light)', minHeight: '100vh', color: 'var(--text-dark)' }}>
     <Typography variant="h4" component="h1" gutterBottom sx={{ color: 'var(--primary-color)', fontWeight: 600 }}>
       Guía rápida de administración
     </Typography>
