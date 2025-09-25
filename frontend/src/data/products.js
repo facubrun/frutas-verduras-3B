@@ -87,29 +87,18 @@ export const products = [
   },
   {
     id: "8",
-    name: "Fresas",
+    name: "Frutillas",
     unitType: "kg",
     price: 650,
     category: "Frutas",
     image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300&h=300&fit=crop&auto=format",
-    description: "Fresas dulces y aromáticas, perfectas para postres.",
+    description: "Frutillas dulces y aromáticas, perfectas para postres.",
     isFeatured: true,
     isOnSale: false,
-    featuredReason: "Temporada alta - Las fresas más dulces del año"
+    featuredReason: "Temporada alta - Las frutillas más dulces del año"
   },
   {
     id: "9",
-    name: "Pimientos",
-    unitType: "unidad",
-    price: 480,
-    category: "Verduras",
-    image: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=300&h=300&fit=crop&auto=format",
-    description: "Pimientos coloridos y frescos, ricos en vitaminas.",
-    isFeatured: false,
-    isOnSale: false
-  },
-  {
-    id: "10",
     name: "Limones",
     unitType: "kg",
     price: 300,

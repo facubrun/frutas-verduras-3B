@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef } from 'react';
 import {
   Container,
   Typography,
-  Grid,
   Card,
   CardContent,
   Button,
@@ -18,36 +17,22 @@ import { useProducts } from '../context/ProductContext';
 const Home = () => {
   const navigate = useNavigate();
   const { products } = useProducts();
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const carouselRef = useRef(null);
   
   // Filtrar solo productos destacados
   const featuredProducts = products.filter(product => product.isFeatured) || [];
-  const itemsPerSlide = 3; // Mostrar 3 productos por slide
-  const totalSlides = Math.ceil(featuredProducts.length / itemsPerSlide);
-  
-  const nextSlide = () => {
-    if (totalSlides > 1) {
-      setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }
-  };
-  
-  const prevSlide = () => {
-    if (totalSlides > 1) {
-      setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
-    }
-  };
-  
-  const getCurrentSlideProducts = () => {
-    if (featuredProducts.length > 0) {
-      const startIndex = currentSlide * itemsPerSlide;
-      return featuredProducts.slice(startIndex, startIndex + itemsPerSlide);
-    }
-    // Si no hay productos destacados, mostrar los primeros 6 productos
-    return products.slice(0, 6);
-  };
 
-  // Obtener productos a mostrar
-  const displayProducts = getCurrentSlideProducts();
+  // Carousel scroll logic
+  const scrollAmount = 280 + 24; // card width + gap (px)
+  const scrollCarousel = (dir) => {
+    if (carouselRef.current) {
+      carouselRef.current.scrollBy({
+        left: dir * scrollAmount,
+        behavior: 'smooth',
+      });
+    }
+  };
+  const displayProducts = featuredProducts.length > 0 ? featuredProducts : products.slice(0, 6);
 
   return (
     <Box sx={{ 
@@ -130,8 +115,6 @@ const Home = () => {
               '&:hover': {
                 backgroundColor: 'var(--accent-color)',
                 color: 'white',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.35)',
-                transform: 'translateY(-2px)'
               }
             }}
           >
@@ -140,373 +123,254 @@ const Home = () => {
         </Box>
       </Box>
 
-        {/* Sección de Productos Destacados */}
-        <Container maxWidth="lg" sx={{ py: 8, px: { xs: 2, md: 8 } }}>
-          {products.length > 0 && (
-            <Box sx={{ mb: 8 }}>
-              <Typography 
-                variant="h4" 
-                component="h2" 
-                textAlign="center"
-                sx={{ 
-                  mb: 6,
-                  color: 'var(--text-dark)',
-                  fontWeight: 400,
-                  fontSize: { xs: '2rem', md: '2.5rem' }
-                }}
-              >
-                Productos Destacados
-              </Typography>
-              
-              {/* Carrusel Container con espacio para botones */}
-              <Box sx={{ 
-                position: 'relative', 
-                mx: { xs: 0, md: 6 },
-                px: { xs: 6, md: 0 }
-              }}>
-                {/* Flecha Izquierda */}
-                {featuredProducts.length > itemsPerSlide && (
-                  <IconButton
-                    onClick={prevSlide}
-                    sx={{
-                      position: 'absolute',
-                      left: { xs: -2, md: -48 },
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      zIndex: 2,
-                      backgroundColor: 'var(--background-white)',
-                      boxShadow: 'var(--shadow-medium)',
-                      color: 'var(--primary-color)',
-                      border: '2px solid var(--primary-color)',
-                      width: 48,
-                      height: 48,
-                      '&:hover': {
-                        backgroundColor: 'var(--primary-color)',
-                        color: 'white',
-                        boxShadow: 'var(--shadow-dark)',
-                        transform: 'translateY(-50%) scale(1.1)'
-                      }
-                    }}
-                  >
-                    <ArrowBackIos sx={{ fontSize: 20 }} />
-                  </IconButton>
-                )}
-
-                {/* Productos Grid - Solo una fila visible */}
-                <Grid container spacing={3} sx={{ minHeight: 400 }}>
-                  {displayProducts.map((product) => (
-                    <Grid item xs={12} sm={6} md={4} key={product.id}>
-                      <Card 
+                {/* Sección de Productos Destacados */}
+                <Container maxWidth="lg" sx={{ py: 8, px: { xs: 2, md: 8 } }}>
+                  {products.length > 0 && (
+                    <Box sx={{ mb: 8 }}>
+                      <Typography 
+                        variant="h4" 
+                        component="h2" 
+                        textAlign="center"
                         sx={{ 
-                          height: '100%',
-                          boxShadow: 'var(--shadow-light)',
-                          border: '1px solid var(--border-color)',
-                          borderRadius: 2,
-                          transition: 'var(--transition)',
-                          position: 'relative',
-                          overflow: 'visible',
-                          '&:hover': {
-                            boxShadow: 'var(--shadow-medium)',
-                            transform: 'translateY(-4px)'
-                          }
+                          mb: 6,
+                          color: 'var(--text-dark)',
+                          fontWeight: 400,
+                          fontSize: { xs: '2rem', md: '2.5rem' }
                         }}
                       >
-                        {/* Etiquetas superiores - Solo si el producto es destacado */}
-                        {product.isFeatured && (
-                          <Box sx={{ position: 'absolute', top: 8, left: 8, right: 8, zIndex: 1 }}>
-                            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-                              {product.isOnSale && (
-                                <Chip
-                                  icon={<LocalOffer />}
-                                  label={`-${product.discount}%`}
-                                  size="small"
-                                  sx={{
-                                    backgroundColor: '#ff4444',
-                                    color: 'white',
-                                    fontWeight: 600,
-                                    '& .MuiChip-icon': {
-                                      color: 'white'
-                                    }
-                                  }}
-                                />
-                              )}
-                              <Chip
-                                icon={<Star />}
-                                label="Destacado"
-                                size="small"
-                                sx={{
-                                  backgroundColor: 'var(--primary-color)',
-                                  color: 'white',
-                                  fontWeight: 500,
-                                  '& .MuiChip-icon': {
-                                    color: 'white'
+                        Productos Destacados
+                      </Typography>
+                      {/* Carrusel Container con espacio para botones y scroll horizontal en móvil */}
+                      <Box
+                        sx={{
+                          position: 'relative',
+                          mx: { xs: 0, md: 6 },
+                          px: { xs: 0, md: 0 },
+                        }}
+                      >
+                        {/* Flecha Izquierda */}
+                        <IconButton
+                          onClick={() => scrollCarousel(-1)}
+                          sx={{
+                            position: 'absolute',
+                            left: 0,
+                            top: '50%',
+                            transform: 'translateY(-50%)',
+                            background: 'transparent',
+                            color: 'var(--primary-color)',
+                            border: 'none',
+                            width: 36,
+                            height: 36,
+                            minWidth: 0,
+                            minHeight: 0,
+                            p: 0,
+                            zIndex: 2,
+                            boxShadow: 'none',
+                            '&:hover': {
+                              background: 'transparent',
+                              color: 'var(--accent-color)',
+                              boxShadow: 'none',
+                              transform: 'translateY(-50%) scale(1.15)'
+                            }
+                          }}
+                        >
+                          <ArrowBackIos sx={{ fontSize: 26 }} />
+                        </IconButton>
+                        {/* Flecha Derecha */}
+                        <IconButton
+                          onClick={() => scrollCarousel(1)}
+                          sx={{
+                            position: 'absolute',
+                            right: 0,
+                            top: '50%',
+                            transform: 'translateY(-50%)',
+                            background: 'transparent',
+                            color: 'var(--primary-color)',
+                            border: 'none',
+                            width: 36,
+                            height: 36,
+                            minWidth: 0,
+                            minHeight: 0,
+                            p: 0,
+                            zIndex: 2,
+                            boxShadow: 'none',
+                            '&:hover': {
+                              background: 'transparent',
+                              color: 'var(--accent-color)',
+                              boxShadow: 'none',
+                              transform: 'translateY(-50%) scale(1.15)'
+                            }
+                          }}
+                        >
+                          <ArrowForwardIos sx={{ fontSize: 26 }} />
+                        </IconButton>
+
+                        {/* Productos Grid - Scroll horizontal en móvil */}
+                        <Box
+                          ref={carouselRef}
+                          sx={{
+                            overflowX: 'auto',
+                            display: 'flex',
+                            flexDirection: 'row',
+                            gap: 3,
+                            minHeight: 400,
+                            pb: { xs: 2, md: 0 },
+                            width: '100%',
+                            maxWidth: { xs: '100%', md: '1200px' },
+                            mx: 'auto',
+                            scrollSnapType: 'x mandatory',
+                            scrollBehavior: 'smooth',
+                            px: { xs: 2, md: 4 },
+                          }}
+                        >
+                          {displayProducts.map((product) => (
+                            <Box
+                              key={product.id}
+                              sx={{
+                                minWidth: { xs: 260, sm: 300, md: 320 },
+                                maxWidth: { xs: 320, md: 340 },
+                                width: { xs: 260, sm: 300, md: 320 },
+                                flex: '0 0 auto',
+                                scrollSnapAlign: 'start',
+                              }}
+                            >
+                              <Card 
+                                sx={{ 
+                                  height: '100%',
+                                  boxShadow: 'var(--shadow-light)',
+                                  border: '1px solid var(--border-color)',
+                                  borderRadius: 2,
+                                  transition: 'var(--transition)',
+                                  position: 'relative',
+                                  overflow: 'visible',
+                                  '&:hover': {
+                                    boxShadow: 'var(--shadow-medium)',
+                                    transform: 'translateY(-4px)'
                                   }
                                 }}
-                              />
-                            </Box>
-                          </Box>
-                        )}
-
-                        <CardMedia
-                          component="img"
-                          height="180"
-                          image={product.image}
-                          alt={product.name}
-                          sx={{ 
-                            objectFit: 'cover'
-                          }}
-                        />
-                        
-                        <CardContent sx={{ p: 2, textAlign: 'center' }}>
-                          <Typography 
-                            variant="h6" 
-                            component="h3" 
-                            gutterBottom
-                            sx={{ 
-                              fontWeight: 500,
-                              color: 'var(--text-dark)',
-                              mb: 1,
-                              fontSize: '1.1rem'
-                            }}
-                          >
-                            {product.name}
-                          </Typography>
-                          
-                          {/* Razón de destacado - Solo si existe */}
-                          {product.featuredReason && (
-                            <Typography
-                              variant="body2"
-                              sx={{
-                                color: 'var(--primary-color)',
-                                fontStyle: 'italic',
-                                mb: 2,
-                                minHeight: 40,
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
-                              }}
-                            >
-                              {product.featuredReason}
-                            </Typography>
-                          )}
-                          
-                          {/* Precios */}
-                          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, mb: 1 }}>
-                            {product.isOnSale && product.originalPrice && (
-                              <Typography
-                                variant="body2"
-                                sx={{
-                                  textDecoration: 'line-through',
-                                  color: 'var(--text-light)',
-                                  fontSize: '0.9rem'
-                                }}
                               >
-                                ${product.originalPrice.toFixed(2)}
-                              </Typography>
-                            )}
-                            <Typography 
-                              variant="h6"
-                              sx={{ 
-                                color: product.isOnSale ? '#ff4444' : 'var(--primary-color)',
-                                fontWeight: 600,
-                                fontSize: '1.2rem'
-                              }}
-                            >
-                              ${product.price.toFixed(2)}
-                            </Typography>
-                          </Box>
-                        </CardContent>
-                      </Card>
-                    </Grid>
-                  ))}
-                </Grid>
+                                {/* Etiquetas superiores - Solo si el producto es destacado */}
+                                {product.isFeatured && (
+                                  <Box sx={{ position: 'absolute', top: 8, left: 8, right: 8, zIndex: 1 }}>
+                                    <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                                      {product.isOnSale && (
+                                        <Chip
+                                          icon={<LocalOffer />}
+                                          label={`-${product.discount}%`}
+                                          size="small"
+                                          sx={{
+                                            backgroundColor: '#ff4444',
+                                            color: 'white',
+                                            fontWeight: 600,
+                                            '& .MuiChip-icon': {
+                                              color: 'white'
+                                            }
+                                          }}
+                                        />
+                                      )}
+                                      <Chip
+                                        icon={<Star />}
+                                        label="Destacado"
+                                        size="small"
+                                        sx={{
+                                          backgroundColor: 'var(--primary-color)',
+                                          color: 'white',
+                                          fontWeight: 500,
+                                          '& .MuiChip-icon': {
+                                            color: 'white'
+                                          }
+                                        }}
+                                      />
+                                    </Box>
+                                  </Box>
+                                )}
 
-                {/* Flecha Derecha */}
-                {featuredProducts.length > itemsPerSlide && (
-                  <IconButton
-                    onClick={nextSlide}
-                    sx={{
-                      position: 'absolute',
-                      right: { xs: -2, md: -48 },
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      zIndex: 2,
-                      backgroundColor: 'var(--background-white)',
-                      boxShadow: 'var(--shadow-medium)',
-                      color: 'var(--primary-color)',
-                      border: '2px solid var(--primary-color)',
-                      width: 48,
-                      height: 48,
-                      '&:hover': {
-                        backgroundColor: 'var(--primary-color)',
-                        color: 'white',
-                        boxShadow: 'var(--shadow-dark)',
-                        transform: 'translateY(-50%) scale(1.1)'
-                      }
-                    }}
-                  >
-                    <ArrowForwardIos sx={{ fontSize: 20 }} />
-                  </IconButton>
-                )}
-              </Box>
+                                <CardMedia
+                                  component="img"
+                                  height={{ xs: 180, sm: 220, md: 260 }}
+                                  image={product.image}
+                                  alt={product.name}
+                                  sx={{ 
+                                    objectFit: 'cover',
+                                    height: { xs: 180, sm: 220, md: 260 },
+                                    width: '100%',
+                                  }}
+                                />
+                      
+                                <CardContent sx={{ p: 2, textAlign: 'center' }}>
+                                  <Typography 
+                                    variant="h6" 
+                                    component="h3" 
+                                    gutterBottom
+                                    sx={{ 
+                                      fontWeight: 500,
+                                      color: 'var(--text-dark)',
+                                      mb: 1,
+                                      fontSize: '1.1rem'
+                                    }}
+                                  >
+                                    {product.name}
+                                  </Typography>
+                        
+                                  {/* Razón de destacado - Solo si existe */}
+                                  {product.featuredReason && (
+                                    <Typography
+                                      variant="body2"
+                                      sx={{
+                                        color: 'var(--primary-color)',
+                                        fontStyle: 'italic',
+                                        mb: 2,
+                                        minHeight: 40,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center'
+                                      }}
+                                    >
+                                      {product.featuredReason}
+                                    </Typography>
+                                  )}
+                        
+                                  {/* Precios */}
+                                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, mb: 1 }}>
+                                    {product.isOnSale && product.originalPrice && (
+                                      <Typography
+                                        variant="body2"
+                                        sx={{
+                                          textDecoration: 'line-through',
+                                          color: 'var(--text-light)',
+                                          fontSize: '0.9rem'
+                                        }}
+                                      >
+                                        ${product.originalPrice.toFixed(2)}
+                                      </Typography>
+                                    )}
+                                    <Typography 
+                                      variant="h6"
+                                      sx={{ 
+                                        color: product.isOnSale ? '#ff4444' : 'var(--primary-color)',
+                                        fontWeight: 600,
+                                        fontSize: '1.2rem'
+                                      }}
+                                    >
+                                      ${product.price.toFixed(2)}
+                                    </Typography>
+                                  </Box>
+                                </CardContent>
+                              </Card>
+                            </Box>
+                          ))}
+                        </Box>
 
-              {/* Indicadores de slide */}
-              {totalSlides > 1 && featuredProducts.length > itemsPerSlide && (
-                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3, gap: 1 }}>
-                  {Array.from({ length: totalSlides }).map((_, index) => (
-                    <Box
-                      key={index}
-                      onClick={() => setCurrentSlide(index)}
-                      sx={{
-                        width: 12,
-                        height: 12,
-                        borderRadius: '50%',
-                        backgroundColor: currentSlide === index ? 'var(--primary-color)' : 'var(--border-color)',
-                        cursor: 'pointer',
-                        transition: 'var(--transition)',
-                        '&:hover': {
-                          backgroundColor: 'var(--primary-color)'
-                        }
-                      }}
-                    />
-                  ))}
-                </Box>
-              )}
-              
-              <Box sx={{ textAlign: 'center', mt: 6 }}>
-                <Button
-                  variant="outlined"
-                  onClick={() => navigate('/products')}
-                  sx={{
-                    color: 'var(--primary-color)',
-                    borderColor: 'var(--primary-color)',
-                    px: 4,
-                    py: 1.5,
-                    fontSize: '1rem',
-                    fontWeight: 500,
-                    textTransform: 'none',
-                    borderRadius: 2,
-                    transition: 'var(--transition)',
-                    '&:hover': {
-                      backgroundColor: 'var(--primary-color)',
-                      color: 'white',
-                      borderColor: 'var(--primary-color)',
-                      transform: 'translateY(-2px)'
-                    }
-                  }}
-                >
-                  Ver todos los productos
-                </Button>
-              </Box>
-            </Box>
-          )}
+                        {/* ...removed old right arrow button... */}
+                      </Box>
 
-        {/* Sección de Información */}
-        <Box sx={{ 
-          textAlign: 'center',
-          py: 8,
-          backgroundColor: 'var(--background-white)',
-          mx: -3,
-          px: 3,
-          borderRadius: 2,
-          boxShadow: 'var(--shadow-light)'
-        }}>
-          <Typography 
-            variant="h4" 
-            component="h2" 
-            gutterBottom
-            sx={{ 
-              mb: 6,
-              color: 'var(--text-dark)',
-              fontWeight: 400,
-              fontSize: { xs: '2rem', md: '2.5rem' }
-            }}
-          >
-            ¿Por qué elegirnos?
-          </Typography>
-          
-          <Grid container spacing={6} justifyContent="center">
-            <Grid item xs={12} md={4}>
-              <Box sx={{ textAlign: 'center' }}>
-                <Typography 
-                  variant="h5" 
-                  gutterBottom
-                  sx={{ 
-                    color: 'var(--primary-color)',
-                    fontWeight: 500,
-                    mb: 2
-                  }}
-                >
-                  Productos Frescos
-                </Typography>
-                <Typography 
-                  sx={{ 
-                    color: 'var(--text-light)',
-                    lineHeight: 1.8,
-                    maxWidth: 300,
-                    mx: 'auto'
-                  }}
-                >
-                  Seleccionamos cuidadosamente cada producto para garantizar la máxima frescura y calidad
-                </Typography>
-              </Box>
-            </Grid>
+                      {/* ...removed old slide indicators... */}
             
-            <Grid item xs={12} md={4}>
-              <Box sx={{ textAlign: 'center' }}>
-                <Typography 
-                  variant="h5" 
-                  gutterBottom
-                  sx={{ 
-                    color: 'var(--primary-color)',
-                    fontWeight: 500,
-                    mb: 2
-                  }}
-                >
-                  Entrega Rápida
-                </Typography>
-                <Typography 
-                  sx={{ 
-                    color: 'var(--text-light)',
-                    lineHeight: 1.8,
-                    maxWidth: 300,
-                    mx: 'auto'
-                  }}
-                >
-                  Recibí tus productos frescos en el día con nuestro servicio de entrega confiable
-                </Typography>
+
+                    </Box>
+                  )}
+                </Container>
               </Box>
-            </Grid>
-            
-            <Grid item xs={12} md={4}>
-              <Box sx={{ textAlign: 'center' }}>
-                <Typography 
-                  variant="h5" 
-                  gutterBottom
-                  sx={{ 
-                    color: 'var(--primary-color)',
-                    fontWeight: 500,
-                    mb: 2
-                  }}
-                >
-                  Mejores Precios
-                </Typography>
-                <Typography 
-                  sx={{ 
-                    color: 'var(--text-light)',
-                    lineHeight: 1.8,
-                    maxWidth: 300,
-                    mx: 'auto'
-                  }}
-                >
-                  Ofrecemos la mejor relación calidad-precio del mercado directo del productor
-                </Typography>
-              </Box>
-            </Grid>
-          </Grid>
-        </Box>
-      </Container>
-    </Box>
   );
 };
 

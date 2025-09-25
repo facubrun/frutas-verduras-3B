@@ -21,7 +21,6 @@ import {
   TableRow,
   Paper,
   Chip,
-  Divider,
   Fab,
   FormControlLabel,
   Checkbox
